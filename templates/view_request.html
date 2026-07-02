@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Request Details | Travel Buddy Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="background: linear-gradient(135deg, #e8f7f5 0%, #d5f0ea 100%);">
+
+<div class="navbar">
+    <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="background: linear-gradient(135deg, #005461, #0C7779); width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0, 84, 97, 0.4);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+        </div>
+        <h2>Admin Portal</h2>
+    </div>
+    <div>
+        <a href="/requests" class="btn">Back to Requests</a>
+    </div>
+</div>
+
+<div class="container" style="max-width: 800px; margin-top: 50px;">
+    <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); border: 1px solid rgba(255,255,255,0.8);">
+        <h2 style="font-size: 2.2rem; color: #0f172a; margin-top: 0; margin-bottom: 8px;">Request Details</h2>
+        <p style="color: #64748b; font-size: 1.1rem; margin-bottom: 30px;">Comprehensive overview of a traveler requesting to join.</p>
+
+        <h3 style="color: #0C7779; margin-top: 0; border-bottom: 2px solid #d5f0ea; padding-bottom: 10px; margin-bottom: 20px;">Traveler Profile</h3>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; background: #f8fafc; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 40px;">
+            <div>
+                <p style="margin: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700;">Applicant Name</p>
+                <p style="margin: 6px 0 0 0; font-size: 1.15rem; color: #0f172a; font-weight: 700;">{{ req.traveler_name }}</p>
+            </div>
+            <div>
+                <p style="margin: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700;">Time of Request</p>
+                <p style="margin: 6px 0 0 0; font-size: 1.15rem; color: #0f172a; font-weight: 700;">{{ req.joined_at.strftime('%A, %b %d - %I:%M %p') if req.joined_at else 'Active Record' }}</p>
+            </div>
+        </div>
+        
+        <h3 style="color: #0C7779; border-bottom: 2px solid #d5f0ea; padding-bottom: 10px; margin-bottom: 20px;">Target Package Overview</h3>
+        
+        {% if plan %}
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; background: #f8fafc; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0;">
+            <div>
+                <p style="margin: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700;">Route</p>
+                <p style="margin: 6px 0 0 0; font-size: 1.15rem; color: #0f172a; font-weight: 700;">{{ plan.source }} <span style="color: #94a3b8; font-weight: 400;">→</span> {{ plan.destination }}</p>
+            </div>
+            <div>
+                <p style="margin: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700;">🗓 Scheduled Date</p>
+                <p style="margin: 6px 0 0 0; font-size: 1.15rem; color: #0f172a; font-weight: 700;">{{ plan.date }}</p>
+            </div>
+            <div>
+                <p style="margin: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700;">Trip Duration</p>
+                <p style="margin: 6px 0 0 0; font-size: 1.15rem; color: #0f172a; font-weight: 700;">{{ plan.days }} Days</p>
+            </div>
+            <div>
+                <p style="margin: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700;">Transport Mode</p>
+                <p style="margin: 10px 0 0 0;"><span style="background: #e8f7f5; color: #0C7779; padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.03em; border: 1px solid #3BC1A8;">{{ plan.mode }}</span></p>
+            </div>
+            
+            <div style="grid-column: span 2; margin-top: 10px; border-top: 1px solid #e2e8f0; padding-top: 24px;">
+                <p style="margin: 0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: #64748b; font-weight: 700;">Organizer Details</p>
+                <p style="margin: 6px 0 12px 0; font-size: 1.1rem; color: #0f172a; font-weight: 600;">Managed by Admin</p>
+                <p style="margin: 0; font-style: italic; color: #475569; font-size: 1.05rem; line-height: 1.7; background: white; padding: 16px; border-radius: 12px; border: 1px solid #f1f5f9;">"{{ plan.description }}"</p>
+            </div>
+        </div>
+        {% else %}
+            <p style="color: #ef4444; font-weight: 500; background: #fef2f2; padding: 16px; border-radius: 12px; border: 1px solid #fecaca;">🚨 Cannot fetch full plan details. The associated travel package may have been deleted by an administrator.</p>
+        {% endif %}
+        <div style="margin-top: 40px; display: flex; gap: 15px; align-items: center; border-top: 1px solid #e8f7f5; padding-top: 30px;">
+            <a href="/requests" class="btn" style="background: linear-gradient(135deg, #249E94, #0C7779); color: white; border: none; box-shadow: 0 4px 12px rgba(36, 158, 148, 0.2);">← Return</a>
+            <a href="/delete_request/{{ req.id }}" class="delete-btn" style="padding: 10px 20px; background: #ef4444; box-shadow: none;">Decline & Delete</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login | Your journey is better when shared.</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+
+<div class="form-card">
+    <h2 style="margin-bottom: 8px;">Login</h2>
+    <p style="color: #475569; margin-bottom: 24px; margin-top: 0;">Your journey is better when shared.</p>
+
+    <form method="POST">
+        {% if error %}
+        <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; color: #b91c1c; padding: 12px; border-radius: 12px; margin-bottom: 20px; font-weight: 500; text-align: center;">{{ error }}</div>
+        {% endif %}
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button class="btn">Login</button>
+    </form>
+
+    <div style="text-align: center; display: flex; flex-direction: column; gap: 8px; margin-top: 24px;">
+        <a href="/register" class="register-link" style="margin-top: 0;">Don't have an account? Create one!</a>
+        <a href="/admin" class="register-link" style="margin-top: 0; color: #475569; font-size: 0.9rem;">Are you an administrator? Admin Login</a>
+    </div>
+</div>
+
+</body>
+</html>

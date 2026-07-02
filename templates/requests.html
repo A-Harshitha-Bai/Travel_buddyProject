@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Join Requests | Travel Buddy Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body style="background: linear-gradient(135deg, #e8f7f5 0%, #d5f0ea 100%);">
+
+<div class="navbar">
+    <div style="display: flex; align-items: center; gap: 14px;">
+        <div style="background: linear-gradient(135deg, #005461, #0C7779); width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0, 84, 97, 0.4);">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+        </div>
+        <h2>Admin Portal</h2>
+    </div>
+    <div>
+        <a href="/home" class="btn">Dashboard</a>
+        <a href="/logout" class="delete-btn" style="background: #ef4444; box-shadow: none;">Logout</a>
+    </div>
+</div>
+
+<div class="container" style="max-width: 1000px; margin-top: 50px;">
+    <div style="background: white; border-radius: 24px; padding: 40px; box-shadow: 0 20px 40px rgba(15, 23, 42, 0.04); border: 1px solid rgba(255,255,255,0.8);">
+        <h2 style="font-size: 2.2rem; color: #0f172a; margin-top: 0; margin-bottom: 8px;">📬 Join Requests</h2>
+        <p style="color: #64748b; font-size: 1.1rem; margin-bottom: 30px;">Manage travelers who wish to join upcoming journeys.</p>
+
+        <table>
+            <tr>
+                <th>Traveler Name</th>
+                <th>Destination</th>
+                <th>Date Requested</th>
+                <th style="text-align: center;">Actions</th>
+            </tr>
+            {% for r in reqs %}
+            <tr>
+                <td style="font-weight: 600; color: #0f172a;">{{ r.traveler_name }}</td>
+                <td>{{ r.plan_destination }}</td>
+                <td style="color: #475569;">{{ r.joined_at.strftime('%b %d, %Y - %I:%M %p') if r.joined_at else 'Unknown' }}</td>
+                <td style="text-align: center;">
+                    <a href="/view_request/{{ r.id }}" class="btn view-btn" style="padding: 8px 16px; margin-top: 0; margin-right: 8px;">View</a>
+                    <a href="/delete_request/{{ r.id }}" class="delete-btn" style="padding: 8px 16px;">Delete</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" style="padding: 40px; text-align: center; color: #475569; font-size: 1.1rem; font-weight: 500;">✨ No pending join requests! You're all caught up.</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

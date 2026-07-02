@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Travel Plan</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #ffffff;
+        }
+
+        .header {
+            background: #0f172a;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .container {
+            width: 50%;
+            margin: 30px auto;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px;
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body style="background: linear-gradient(135deg, #e8f7f5 0%, #d5f0ea 100%);">
+
+<div class="header">
+    <h2>Add Travel Plan</h2>
+</div>
+
+<div class="container">
+
+<form method="POST">
+
+    <label>Admin Profile</label>
+    <input type="text" name="name" placeholder="E.g. Travel Buddy Admin" required>
+
+    <label>Source Place</label>
+    <select name="source" required>
+        <option value="" disabled selected>Select departure city</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Mysore">Mysore</option>
+        <option value="Ooty">Ooty</option>
+        <option value="Coorg">Coorg</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Goa">Goa</option>
+        <option value="Pune">Pune</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Manali">Manali</option>
+        <option value="Jaipur">Jaipur</option>
+    </select>
+
+    <label>Destination Place</label>
+    <select name="destination" required>
+        <option value="" disabled selected>Select destination city</option>
+        <option value="Bangalore">Bangalore</option>
+        <option value="Mysore">Mysore</option>
+        <option value="Ooty">Ooty</option>
+        <option value="Coorg">Coorg</option>
+        <option value="Chennai">Chennai</option>
+        <option value="Hyderabad">Hyderabad</option>
+        <option value="Goa">Goa</option>
+        <option value="Pune">Pune</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Delhi">Delhi</option>
+        <option value="Manali">Manali</option>
+        <option value="Jaipur">Jaipur</option>
+    </select>
+
+    <label>No of Days</label>
+    <input type="number" name="days" required>
+
+    <label>Date</label>
+    <input type="date" name="date" required>
+
+    <label>Mode</label>
+    <select name="mode">
+        <option value="Travel">Travel</option>
+        <option value="Bus">Bus</option>
+    </select>
+
+    <button type="submit">Add Plan</button>
+
+</form>
+
+<a href="/home">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

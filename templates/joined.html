@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Joined</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f5f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: green;
+        }
+
+        .btn {
+            background: #2563eb;
+            color: white;
+            padding: 10px 15px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>✅ Joined Successfully!</h1>
+
+    <h3>📍 {{ plan.source }} → {{ plan.destination }}</h3>
+
+    <p>👤 {{ plan.name }}</p>
+    <p>🗓 {{ plan.days }} Days Trip</p>
+    <p>📅 {{ plan.date }}</p>
+
+    <a href="/home" class="btn">Back to Home</a>
+
+</div>
+
+</body>
+</html>
